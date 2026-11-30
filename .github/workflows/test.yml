@@ -26,7 +26,7 @@ jobs:
           --health-timeout 3s
           --health-retries 5
       postgres:
-        image: postgres:17-alpine
+        image: postgres:19-alpine
         env:
           POSTGRES_USER: proksi
           POSTGRES_PASSWORD: proksi
