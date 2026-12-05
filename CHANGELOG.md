@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.7.3](https://github.com/luizfonseca/super/compare/super-v0.7.2...super-v0.7.3) (2026-12-05)
+
+
+### Bug Fixes
+
+* **deps:** update rust crate notify to v9 ([#88](https://github.com/luizfonseca/super/issues/88)) ([cfd8dfd](https://github.com/luizfonseca/super/commit/cfd8dfdf481e458ee3afa266e7a7000df14e7bff))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * super_admin_ui bumped from 0.7.2 to 0.7.3
+    * super_plugins bumped from 0.7.2 to 0.7.3
+    * super_core bumped from 0.7.2 to 0.7.3
+    * super_store bumped from 0.7.2 to 0.7.3
+  * dev-dependencies
+    * super_plugins bumped from 0.7.2 to 0.7.3
+    * super_store bumped from 0.7.2 to 0.7.3
+
 ## [0.7.2](https://github.com/luizfonseca/super/compare/super-v0.7.1...super-v0.7.2) (2026-11-25)
 
 
