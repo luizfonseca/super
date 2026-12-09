@@ -72,8 +72,8 @@ path-tree = "0.8.3"
 prometheus = "0.14.0"
 reqwest = { version = "0.13.5", default-features = false, features = ["json", "query", "native-tls-no-alpn", "charset", "http2", "system-proxy"] }
 seize = "0.5.1"
-serde = "1.0.229"
-serde_json = "1.0.154"
+serde = "1.0.230"
+serde_json = "1.0.157"
 redis = { version = "1.8.2", features = ["r2d2"] }
 r2d2 = { version = "0.8.10" }
 time = { version = "0.3.55", features = ["macros", "formatting"] }
