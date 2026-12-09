@@ -92,4 +92,24 @@ mod tests {
             "headers.add[0] is not a valid header: \"invalid header\""
         );
     }
+
+    /// Values aren't only ASCII (names, filenames): taken as their UTF-8 bytes, but never with
+    /// control characters
+    #[test]
+    fn test_route_header_values_beyond_ascii() {
+        let header = |value: &'static str| {
+            let mut route = route("example.com", "10.0.0.1");
+            route.headers = Some(RouteHeader {
+                add: Some(vec![RouteHeaderAdd {
+                    name: Cow::Borrowed("x-team"),
+                    value: Cow::Borrowed(value),
+                }]),
+                remove: None,
+                priority: None,
+            });
+            validate_route(&route)
+        };
+        assert!(header("José").is_ok());
+        assert!(header("a\nb").is_err());
+    }
 }

@@ -153,7 +153,7 @@ fn added_headers(upstream: &RouteUpstream) -> Vec<(http::HeaderName, http::Heade
         .flatten()
         .filter_map(|header| {
             let name = http::HeaderName::from_bytes(header.name.as_bytes()).ok()?;
-            let value = http::HeaderValue::from_str(&header.value).ok()?;
+            let value = http::HeaderValue::from_bytes(header.value.as_bytes()).ok()?;
             Some((name, value))
         })
         .collect()

@@ -30,7 +30,7 @@ impl Headers {
             .flatten()
             .map(|header| {
                 let name = HeaderName::from_str(&header.name);
-                let value = HeaderValue::from_str(&header.value);
+                let value = HeaderValue::from_bytes(header.value.as_bytes());
                 match (name, value) {
                     (Ok(name), Ok(value)) => Ok((name, value)),
                     _ => Err(format!("headers: {:?} is not a valid header", header.name)),

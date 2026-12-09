@@ -25,8 +25,12 @@ impl DiskCacheItemMetadata {
         let status_code = StatusCode::from_u16(meta.status).unwrap_or(StatusCode::OK);
         let mut res_headers = ResponseHeader::build(status_code, None)?;
 
+        // As bytes: a string conversion refuses values that aren't ASCII (UTF-8 filenames)
         for (k, v) in &meta.headers {
-            res_headers.insert_header(k.to_owned(), v).ok();
+            let Ok(value) = http::HeaderValue::from_bytes(v.as_bytes()) else {
+                continue;
+            };
+            res_headers.insert_header(k.to_owned(), value).ok();
         }
 
         Ok(res_headers)
@@ -68,8 +72,13 @@ mod tests {
     #[test]
     fn test_metadata_keeps_non_ascii_header_values() {
         let mut headers = ResponseHeader::build(200, None).unwrap();
+        // As an upstream sends it (bytes): string conversions refuse what isn't ASCII
+        let disposition = "attachment; filename=\"résumé.pdf\"".as_bytes();
         headers
-            .insert_header("content-disposition", "attachment; filename=\"résumé.pdf\"")
+            .insert_header(
+                "content-disposition",
+                http::HeaderValue::from_bytes(disposition).unwrap(),
+            )
             .unwrap();
         headers.insert_header("x-plain", "ascii").unwrap();
 
