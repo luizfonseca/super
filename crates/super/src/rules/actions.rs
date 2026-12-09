@@ -181,7 +181,7 @@ fn request_changes(request: &Changes) -> Result<HeaderChange, String> {
         .add
         .iter()
         .map(
-            |(name, value)| match (HeaderName::from_str(name), HeaderValue::from_str(value)) {
+            |(name, value)| match (HeaderName::from_str(name), HeaderValue::from_bytes(value.as_bytes())) {
                 (Ok(name), Ok(value)) => Ok((name, value)),
                 _ => Err(format!("headers: {name:?} is not a valid header")),
             },

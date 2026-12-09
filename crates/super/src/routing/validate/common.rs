@@ -40,7 +40,7 @@ pub(super) fn validate_headers(headers: Option<&RouteHeader>) -> Result<(), Stri
     let headers_to_add = headers.and_then(|h| h.add.as_ref());
     for (index, header) in headers_to_add.into_iter().flatten().enumerate() {
         if HeaderName::from_str(&header.name).is_err()
-            || HeaderValue::from_str(&header.value).is_err()
+            || HeaderValue::from_bytes(header.value.as_bytes()).is_err()
         {
             return Err(format!(
                 "headers.add[{index}] is not a valid header: {:?}",

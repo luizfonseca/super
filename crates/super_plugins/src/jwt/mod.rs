@@ -87,7 +87,7 @@ impl Jwt {
         for (claim, name) in &self.claims_to_headers {
             request.remove_header(name);
             let value = claims.get(claim).and_then(header_value);
-            if let Some(value) = value.and_then(|value| HeaderValue::from_str(&value).ok()) {
+            if let Some(value) = value.and_then(|value| HeaderValue::from_bytes(value.as_bytes()).ok()) {
                 let _ = request.insert_header(name.clone(), value);
             }
         }
