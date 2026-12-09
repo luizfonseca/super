@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.7.4](https://github.com/luizfonseca/super/compare/super-v0.7.3...super-v0.7.4) (2026-12-09)
+
+
+### Bug Fixes
+
+* **deps:** update rust crate bollard to 0.22.0 ([#103](https://github.com/luizfonseca/super/issues/103)) ([eccf478](https://github.com/luizfonseca/super/commit/eccf478c6346e38682dd054c7476cea6e4ec4ba7))
+* **deps:** update serde_json to 1.0.157 (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659), and serde past its yanked release ([#109](https://github.com/luizfonseca/super/issues/109)) ([fc4304d](https://github.com/luizfonseca/super/commit/fc4304dce2a04ff77b27abdff095f3fd141f6e7a))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * super_admin_ui bumped from 0.7.3 to 0.7.4
+    * super_plugins bumped from 0.7.3 to 0.7.4
+    * super_core bumped from 0.7.3 to 0.7.4
+    * super_store bumped from 0.7.3 to 0.7.4
+  * dev-dependencies
+    * super_plugins bumped from 0.7.3 to 0.7.4
+    * super_store bumped from 0.7.3 to 0.7.4
+
 ## [0.7.3](https://github.com/luizfonseca/super/compare/super-v0.7.2...super-v0.7.3) (2026-12-05)
 
 

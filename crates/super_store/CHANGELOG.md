@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.4](https://github.com/luizfonseca/super/compare/super_store-v0.7.3...super_store-v0.7.4) (2026-12-09)
+
+
+### Bug Fixes
+
+* **deps:** update serde_json to 1.0.157 (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659), and serde past its yanked release ([#109](https://github.com/luizfonseca/super/issues/109)) ([fc4304d](https://github.com/luizfonseca/super/commit/fc4304dce2a04ff77b27abdff095f3fd141f6e7a))
+
 ## [0.7.3](https://github.com/luizfonseca/super/compare/super_store-v0.7.2...super_store-v0.7.3) (2026-12-05)
 
 

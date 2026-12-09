@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.4](https://github.com/luizfonseca/super/compare/super_core-v0.7.3...super_core-v0.7.4) (2026-12-09)
+
+
+### Miscellaneous Chores
+
+* **super_core:** Synchronize super versions
+
 ## [0.7.3](https://github.com/luizfonseca/super/compare/super_core-v0.7.2...super_core-v0.7.3) (2026-12-05)
 
 
